@@ -68,8 +68,8 @@ export const translations = {
     galleryLink: 'Gallery',
     gallery: 'From our school visits',
     photos: [
-      { location: 'Ndouga, Maradi', caption: 'A book handover in the village', alt: 'Students and adults gathered around boxes of books under a tree.' },
-      { location: 'Waagona, Tillabéri', caption: 'Setting up the school library', alt: 'Pupils and teachers with stacks of books in the school courtyard.' },
+      { location: 'Ndounga, Tillabéri', caption: 'A book handover in the village', alt: 'Students and adults gathered around boxes of books under a tree.' },
+      { location: 'Waagona, Maradi', caption: 'Setting up the school library', alt: 'Pupils and teachers with stacks of books in the school courtyard.' },
     ],
     previous: 'Previous photo',
     next: 'Next photo',
@@ -147,8 +147,8 @@ export const translations = {
     galleryLink: 'Galerie',
     gallery: 'Dans les écoles',
     photos: [
-      { location: 'Ndouga, Maradi', caption: 'Remise de livres au village', alt: 'Élèves et adultes réunis autour de cartons de livres sous un arbre.' },
-      { location: 'Waagona, Tillabéri', caption: 'Installation de la bibliothèque scolaire', alt: 'Élèves et enseignants devant les piles de livres dans la cour de l’école.' },
+      { location: 'Ndounga, Tillabéri', caption: 'Remise de livres au village', alt: 'Élèves et adultes réunis autour de cartons de livres sous un arbre.' },
+      { location: 'Waagona, Maradi', caption: 'Installation de la bibliothèque scolaire', alt: 'Élèves et enseignants devant les piles de livres dans la cour de l’école.' },
     ],
     previous: 'Photo précédente',
     next: 'Photo suivante',
