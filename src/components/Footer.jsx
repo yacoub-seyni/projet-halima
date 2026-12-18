@@ -1,30 +1,20 @@
-// eslint-disable-next-line no-unused-vars
-import { motion } from 'framer-motion';
+import { ArrowUp, ArrowUpRight } from 'lucide-react'
 
-export const Footer = ({ t }) => {
+export function Footer({ t }) {
   return (
-    <motion.footer
-      id="contact"
-      className="footer"
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.8 }}
-    >
-      <div className="container">
-        <div className="footer-contact">
-          <h2 className="footer-contact-heading">{t.footer.contactHeading}</h2>
-          <p className="footer-contact-line">{t.footer.contactLine}</p>
-          <a href={`mailto:${t.footer.contactEmail}`} className="footer-contact-email">
-            {t.footer.contactEmail}
-          </a>
+    <footer id="contact">
+      <div className="wrap">
+        <div className="invitation">
+          <h2>{t.contact.title}</h2>
+          <p>{t.contact.line}</p>
+          <a href={'mailto:' + t.email}>{t.email} <ArrowUpRight /></a>
         </div>
-        <div className="footer-tagline">{t.footer.tagline}</div>
-        <div className="footer-built">{t.footer.builtBy}</div>
-        <div className="footer-bottom">
-          &copy; {new Date().getFullYear()} {t.footer.copyright}
+        <div className="credits">
+          <span>© {new Date().getFullYear()} Projet Halima Seyni</span>
+          <span>{t.title}</span>
+          <a href="#top">{t.top} <ArrowUp size={16} /></a>
         </div>
       </div>
-    </motion.footer>
-  );
-};
+    </footer>
+  )
+}

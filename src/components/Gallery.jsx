@@ -1,79 +1,46 @@
-// eslint-disable-next-line no-unused-vars
-import { motion } from 'framer-motion';
-import ndouga from '../assets/ndouga_00.JPG';
-import waagona from '../assets/waagona_00.JPG';
+import { useState } from 'react'
+import { ArrowLeft, ArrowRight, Maximize2 } from 'lucide-react'
+import ndouga from '../assets/ndouga_00.JPG'
+import waagona from '../assets/waagona_00.JPG'
+import { Dialog } from './Dialog'
 
-const imageMap = {
-  'ndouga_00.JPG': ndouga,
-  'waagona_00.JPG': waagona,
-};
+const images = [ndouga, waagona]
 
-const containerVariants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.2,
-    },
-  },
-};
+export function Gallery({ t, open, setOpen }) {
+  const [index, setIndex] = useState(0)
+  const slide = t.photos[index]
 
-const imageVariants = {
-  hidden: { opacity: 0, y: 40, scale: 0.97 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: { duration: 0.8, ease: [0.25, 0.1, 0.25, 1] },
-  },
-};
+  function move(delta) {
+    setIndex(i => (i + delta + images.length) % images.length)
+  }
 
-export const Gallery = ({ t }) => {
+  const controls = (captionId) => (
+    <div className="controls">
+      <button className="icon-button" aria-label={t.previous} onClick={() => move(-1)}><ArrowLeft size={20} /></button>
+      <p id={captionId} aria-live="polite">
+        <strong>{slide.location}</strong><span aria-hidden="true"> · </span>{slide.caption}
+      </p>
+      <button className="icon-button" aria-label={t.next} onClick={() => move(1)}><ArrowRight size={20} /></button>
+    </div>
+  )
+
   return (
-    <section id="gallery" className="section gallery-section">
-      <div className="container">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.8 }}
-          style={{ textAlign: 'center' }}
-        >
-          <div className="section-eyebrow" style={{ justifyContent: 'center' }}>
-            {t.gallery.eyebrow}
-          </div>
-          <h2>{t.gallery.title}</h2>
-        </motion.div>
-
-        <motion.div
-          className="gallery-grid"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-60px' }}
-        >
-          {t.gallery.images.map((img) => (
-            <motion.div
-              key={img.src}
-              className="gallery-item"
-              variants={imageVariants}
-              whileHover={{ y: -6 }}
-              transition={{ type: 'spring', stiffness: 300 }}
-            >
-              <div className="gallery-image-wrapper">
-                <img
-                  src={imageMap[img.src]}
-                  alt={img.caption}
-                  loading="lazy"
-                />
-              </div>
-              <div className="gallery-caption">
-                <p className="gallery-caption-text">{img.caption}</p>
-                <span className="gallery-location">{img.location}</span>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
-      </div>
+    <section className="gallery" id="gallery" aria-label={t.gallery}>
+      <button className="photo" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-label={t.gallery}>
+        <img src={images[index]} alt={slide.alt} fetchPriority="high" />
+        <span className="icon-button"><Maximize2 size={17} /></span>
+      </button>
+      <div className="photo-caption">{controls()}</div>
+      {open && (
+        <Dialog titleId="caption" closeLabel={t.close} onDismiss={() => setOpen(false)} className="lightbox"
+          onKeyDown={e => {
+            if (e.key === 'ArrowRight') move(1)
+            if (e.key === 'ArrowLeft') move(-1)
+          }}>
+          <img src={images[index]} alt={slide.alt} />
+          {controls('caption')}
+        </Dialog>
+      )}
     </section>
-  );
-};
+  )
+}

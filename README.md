@@ -1,12 +1,12 @@
 # Projet Halima Seyni
 
-Projet Halima Seyni carries our parents' names — Halima, our mother, and Seyni, our father — and carries forward two missions in our mother's memory.
+Projet Halima Seyni is a family initiative that began in Maradi, Niger, in November 2018. It carries the names of our parents, Halima and Seyni.
 
-The first: books should not arrive in a community like visitors. They should become part of the community's memory, discipline, and future. Since November 2018, we have built school libraries in Niger and train students to become **Guardians of Knowledge**: young custodians who learn how to protect, organize, share, and sustain the books entrusted to their school.
+**Education.** From 2018 to 2021, we built four school libraries and trained students as **Guardians of Knowledge** to protect, organize and share the books entrusted to their schools. We are seeking partners to resume this work.
 
-The second: Halima passed away from diabetes, so each year our family stands with 20 to 30 people living with diabetes in Niger — in her memory, and in their corner.
+**Health.** Our mother Halima died of diabetes in 2005. In her memory, our family helps 20 to 30 people living with diabetes in Niger with care and supplies each year.
 
-The work began in November 2018 in Maradi, Niger, and is named after my mother, Halima.
+**Environment.** Our father Seyni has given trees and plants to families for years. We are considering a pilot to help families care for their trees and see how they are growing a year later.
 
 ## Why I Am Doing This
 
@@ -34,7 +34,7 @@ If students are not taught that the books belong to them, they will treat the li
 
 Infrastructure fades. Culture stays.
 
-## What We Do
+## How We Build School Libraries
 
 Projet Halima Seyni does not only donate books. We build the culture that keeps books alive.
 
