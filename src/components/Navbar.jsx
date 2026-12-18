@@ -1,120 +1,69 @@
-// eslint-disable-next-line no-unused-vars
-import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
-import { useState } from 'react';
-import logo from '../assets/pr_halima.png';
+import { useEffect, useRef, useState } from 'react'
+import { ArrowUpRight, Menu, X } from 'lucide-react'
 
-export const Navbar = ({ lang, setLang, t }) => {
-  const { scrollY } = useScroll();
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+export function Brand() {
+  return (
+    <a className="brand" href="#top">
+      <img src="/favicon.png" width="60" height="54" alt="" />
+      Projet Halima Seyni
+    </a>
+  )
+}
 
-  const navBackground = useTransform(
-    scrollY,
-    [0, 100],
-    ['rgba(253, 250, 245, 0.7)', 'rgba(253, 250, 245, 0.95)']
-  );
-  const navShadow = useTransform(
-    scrollY,
-    [0, 100],
-    ['0 2px 12px rgba(44, 24, 16, 0.04)', '0 4px 24px rgba(44, 24, 16, 0.08)']
-  );
+export function Navbar({ lang, setLang, t, showGallery }) {
+  const [open, setOpen] = useState(false)
+  const header = useRef(null)
+  const toggle = useRef(null)
 
-  const links = [
-    { href: '#mission', label: t.nav.mission },
-    { href: '#programs', label: t.nav.programs },
-    { href: '#impact', label: t.nav.impact },
-    { href: '#gallery', label: t.nav.gallery },
-    { href: '#founder', label: t.nav.founder },
-    { href: '#contact', label: t.nav.contact },
-  ];
-
-  const handleNavClick = (e, href) => {
-    e.preventDefault();
-    setIsMenuOpen(false);
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
+  useEffect(() => {
+    if (!open) return
+    function dismiss(e) {
+      if (!header.current.contains(e.target)) setOpen(false)
+    }
+    function escape(e) {
+      if (e.key === 'Escape') {
+        setOpen(false)
+        toggle.current.focus()
+      }
+    }
+    document.addEventListener('pointerdown', dismiss)
+    document.addEventListener('focusin', dismiss)
+    document.addEventListener('keydown', escape)
+    return () => {
+      document.removeEventListener('pointerdown', dismiss)
+      document.removeEventListener('focusin', dismiss)
+      document.removeEventListener('keydown', escape)
+    }
+  }, [open])
 
   return (
-    <>
-      <motion.nav
-        className="navbar"
-        initial={{ y: -100, x: "-50%", opacity: 0 }}
-        animate={{ y: 0, x: "-50%", opacity: 1 }}
-        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        style={{ background: navBackground, boxShadow: navShadow }}
-      >
-        <motion.div
-          className="nav-logo"
-          whileHover={{ scale: 1.02 }}
-          transition={{ type: 'spring', stiffness: 400 }}
-        >
-          <img src={logo} alt="Projet Halima Seyni" className="nav-logo-img" />
-          Projet Halima Seyni
-        </motion.div>
-
-        <div className="nav-links">
-          {links.map((link) => (
-            <motion.a
-              key={link.href}
-              href={link.href}
-              onClick={(e) => handleNavClick(e, link.href)}
-              whileHover={{ y: -2 }}
-              transition={{ type: 'spring', stiffness: 400 }}
-            >
-              {link.label}
-            </motion.a>
-          ))}
-        </div>
-
-        <div className="nav-actions">
-          <div className="lang-toggle">
-            <button
-              className={lang === 'en' ? 'active' : ''}
-              onClick={() => setLang('en')}
-            >
-              EN
-            </button>
-            <button
-              className={lang === 'fr' ? 'active' : ''}
-              onClick={() => setLang('fr')}
-            >
-              FR
-            </button>
+    <header id="top" ref={header} onClick={e => {
+      if (e.target.closest('a')) setOpen(false)
+    }}>
+      <div className="wrap nav-inner">
+        <Brand />
+        <button className="menu" aria-expanded={open} aria-controls="navigation"
+          ref={toggle} aria-label={open ? t.close : t.menu} onClick={() => setOpen(!open)}>
+          {open ? <X /> : <Menu />}
+        </button>
+        <nav id="navigation" className={open ? 'open' : ''}>
+          {Object.entries(t.nav).map(([id, label]) => <a key={id} href={'#' + id}>{label}</a>)}
+          <button aria-haspopup="dialog" onClick={() => {
+            if (open) toggle.current.focus()
+            setOpen(false)
+            showGallery()
+          }}>{t.galleryLink}</button>
+          <a className="mobile-contact" href="#contact">{t.contact.title} <ArrowUpRight size={17} /></a>
+        </nav>
+        <div className="actions">
+          <div className="language">
+            <button lang="en" aria-label="English" aria-pressed={lang === 'en'} onClick={() => setLang('en')}>EN</button>
+            <span aria-hidden="true">/</span>
+            <button lang="fr" aria-label="Français" aria-pressed={lang === 'fr'} onClick={() => setLang('fr')}>FR</button>
           </div>
-
-          <button
-            className="nav-menu-toggle"
-            onClick={() => setIsMenuOpen((open) => !open)}
-            aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={isMenuOpen}
-          >
-            {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
+          <a className="button" href="#contact">{t.contact.title} <ArrowUpRight size={18} /></a>
         </div>
-      </motion.nav>
-
-      <AnimatePresence>
-        {isMenuOpen && (
-          <motion.div
-            className="nav-mobile-panel"
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.25, ease: [0.25, 0.1, 0.25, 1] }}
-          >
-            {links.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={(e) => handleNavClick(e, link.href)}
-              >
-                {link.label}
-              </a>
-            ))}
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
-  );
-};
+      </div>
+    </header>
+  )
+}

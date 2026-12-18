@@ -1,59 +1,36 @@
-// eslint-disable-next-line no-unused-vars
-import { motion } from 'framer-motion';
+import { useState } from 'react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { Dialog } from './Dialog'
 
-export const Mission = ({ t }) => {
+export function Mission({ t }) {
+  const [selected, setSelected] = useState(null)
+  const active = t.missions[selected]
+
   return (
-    <section id="mission" className="section mission-section">
-      <div className="container">
-        <div className="mission-grid">
-          <motion.div
-            className="mission-content"
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
-          >
-            <div className="section-eyebrow">{t.mission.eyebrow}</div>
-            <h2>{t.mission.title}</h2>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.8, delay: 0.1 }}
-            >
-              {t.mission.p1}
-            </motion.p>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-            >
-              {t.mission.p2}
-            </motion.p>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-            >
-              {t.mission.p3}
-            </motion.p>
-          </motion.div>
-
-          <motion.div
-            className="mission-pull-quote"
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.8, delay: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
-          >
-            <div className="mission-pull-quote-mark">&ldquo;</div>
-            <p className="mission-pull-quote-text">{t.mission.quote}</p>
-            <div className="mission-pull-quote-attribution">{t.mission.quoteAttribution}</div>
-          </motion.div>
-        </div>
+    <section className="section wrap missions" id="mission">
+      <h2>{t.nav.mission}</h2>
+      <div className="chapters" id="programs">
+        {t.missions.map((mission, i) => (
+          <article key={i}>
+            <h3>{mission.name}</h3>
+            <p className="status">{mission.status}</p>
+            <p>{mission.body}</p>
+            <button className="text-link" onClick={() => setSelected(i)} aria-haspopup="dialog">
+              {t.more}<span className="sr-only"> · {mission.name}</span> <ArrowRight size={17} />
+            </button>
+          </article>
+        ))}
       </div>
+      {active && (
+        <Dialog titleId="mission-title" closeLabel={t.close} className="detail" onDismiss={() => setSelected(null)}>
+          <p className="eyebrow">{active.name}</p>
+          <h2 id="mission-title">{active.title}</h2>
+          {active.details.map(p => <p key={p}>{p}</p>)}
+          <a className="button" href={`mailto:${t.email}?subject=${encodeURIComponent('Projet Halima Seyni — ' + active.name)}`}>
+            {t.write} <ArrowUpRight size={17} />
+          </a>
+        </Dialog>
+      )}
     </section>
-  );
-};
+  )
+}
